@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عجلة الحظ - Wheel to Win</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Company Logo -->
+        <div class="logo-container">
+            <img src="logo.png" alt="Company Logo" id="companyLogo" onerror="this.style.display='none'">
+        </div>
+
+        <!-- Wheel Container with Pointer -->
+        <div class="wheel-wrapper">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" width="500" height="500"></canvas>
+        </div>
+
+        <!-- Spin Button -->
+        <div class="button-container">
+            <button id="spinButton" class="spin-btn">تدوير / SPIN</button>
+        </div>
+    </div>
+
+    <!-- Winners Panel on Right -->
+    <div class="winners-panel">
+        <h3>🏆 الفائزون / Winners 🏆</h3>
+        
+        <!-- Export Button -->
+        <button id="exportButton" class="export-button">
+            <span class="export-icon">📥</span>
+            <span>Export / استخراج الفائزين</span>
+        </button>
+        
+        <ul class="winners-list" id="winnersList">
+            <!-- Winners will be added here dynamically -->
+        </ul>
+    </div>
+
+    <!-- Developer Credit Footer -->
+    <div class="developer-credit">
+        Developed by <a href="https://github.com/theronindev" target="_blank">The Ronin Dev 🗡️</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

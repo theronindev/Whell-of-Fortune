@@ -1,0 +1,578 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Tahoma', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #7e22ce 50%, #c026d3 75%, #ec4899 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-container {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: white;
+    padding: 10px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3), 0 0 40px rgba(236, 72, 153, 0.4);
+    }
+}
+
+#companyLogo {
+    max-width: 250px;
+    max-height: 100px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.wheel-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    border-radius: 50%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    margin-top: 80px;
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.wheel-pointer::before {
+    content: '';
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-top: 90px solid #ff0000;
+    filter: drop-shadow(0 8px 25px rgba(255, 0, 0, 0.9));
+    animation: arrowGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes arrowGlow {
+    0%, 100% {
+        filter: drop-shadow(0 8px 25px rgba(255, 0, 0, 0.9));
+    }
+    50% {
+        filter: drop-shadow(0 12px 35px rgba(255, 0, 0, 1)) drop-shadow(0 0 60px rgba(255, 0, 0, 0.8));
+    }
+}
+
+#wheelCanvas {
+    display: block;
+    filter: drop-shadow(0 0 40px rgba(236, 72, 153, 0.6)) 
+            drop-shadow(0 0 80px rgba(126, 34, 206, 0.4))
+            drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    animation: wheelGlow 4s ease-in-out infinite;
+}
+
+@keyframes wheelGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 40px rgba(236, 72, 153, 0.6)) 
+                drop-shadow(0 0 80px rgba(126, 34, 206, 0.4))
+                drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 60px rgba(236, 72, 153, 0.8)) 
+                drop-shadow(0 0 100px rgba(126, 34, 206, 0.6))
+                drop-shadow(0 15px 40px rgba(0, 0, 0, 0.6));
+    }
+}
+
+.button-container {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+/* Winners Panel on Right */
+.winners-panel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 320px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    overflow-y: auto;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+    z-index: 50;
+}
+
+.winners-panel h3 {
+    text-align: center;
+    color: #fbbf24;
+    font-size: 26px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid rgba(251, 191, 36, 0.5);
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3);
+    animation: titleGlow 2s ease-in-out infinite;
+}
+
+.export-button {
+    width: 100%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.export-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.export-button:active {
+    transform: translateY(0);
+}
+
+.export-button:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.export-icon {
+    font-size: 18px;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(251, 191, 36, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(251, 191, 36, 0.8), 0 2px 15px rgba(0, 0, 0, 0.4);
+    }
+}
+
+.winners-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.winner-item {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.8) 0%, rgba(126, 34, 206, 0.8) 100%);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: slideInGlow 0.6s ease;
+    box-shadow: 0 5px 20px rgba(236, 72, 153, 0.4),
+                0 0 30px rgba(126, 34, 206, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.winner-item:hover {
+    transform: translateX(-5px) scale(1.02);
+    box-shadow: 0 8px 30px rgba(236, 72, 153, 0.6),
+                0 0 50px rgba(126, 34, 206, 0.4);
+}
+
+.winner-item .winner-number {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(5px);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.winner-item .winner-name-text {
+    flex: 1;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    padding: 0 10px;
+}
+
+.winner-item .winner-type {
+    font-size: 24px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+@keyframes slideInGlow {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.winners-panel::-webkit-scrollbar {
+    width: 10px;
+}
+
+.winners-panel::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.winners-panel::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ec4899 0%, #7e22ce 100%);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+.winners-panel::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #f472b6 0%, #9333ea 100%);
+}
+
+.spin-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #ec4899 100%);
+    color: white;
+    border: none;
+    padding: 20px 70px;
+    font-size: 26px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 40px rgba(239, 68, 68, 0.5), 
+                0 0 30px rgba(245, 158, 11, 0.3);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    overflow: hidden;
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+    0%, 100% {
+        box-shadow: 0 10px 40px rgba(239, 68, 68, 0.5), 
+                    0 0 30px rgba(245, 158, 11, 0.3);
+    }
+    50% {
+        box-shadow: 0 15px 50px rgba(239, 68, 68, 0.7), 
+                    0 0 50px rgba(245, 158, 11, 0.5),
+                    0 0 70px rgba(236, 72, 153, 0.3);
+    }
+}
+
+.spin-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { left: -50%; }
+    100% { left: 150%; }
+}
+
+.spin-btn:hover:not(:disabled) {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 20px 60px rgba(239, 68, 68, 0.7), 
+                0 0 50px rgba(245, 158, 11, 0.5),
+                0 0 80px rgba(236, 72, 153, 0.4);
+}
+
+.spin-btn:active:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.spin-btn:disabled {
+    background: linear-gradient(135deg, #cccccc 0%, #999999 100%);
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.7;
+    animation: none;
+}
+
+/* Winner Popup Modal */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-overlay.show {
+    display: flex;
+}
+
+.popup-content {
+    background: linear-gradient(135deg, #ec4899 0%, #7e22ce 50%, #3b82f6 100%);
+    padding: 60px;
+    border-radius: 30px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
+                0 0 100px rgba(236, 72, 153, 0.5),
+                0 0 150px rgba(126, 34, 206, 0.3);
+    animation: popInGlow 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    max-width: 90%;
+    min-width: 350px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.popup-content::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: popupShine 3s infinite;
+}
+
+@keyframes popupShine {
+    0% { left: -50%; }
+    100% { left: 150%; }
+}
+
+.popup-content h2 {
+    font-size: 48px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5),
+                 0 5px 15px rgba(0, 0, 0, 0.5);
+    animation: titleBounce 0.8s ease;
+    position: relative;
+}
+
+@keyframes titleBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.popup-content .winner-name {
+    font-size: 56px;
+    font-weight: bold;
+    margin: 35px 0;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.8),
+                 0 3px 10px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: winnerPulse 1.5s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes winnerPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+    }
+}
+
+.popup-content .winner-count {
+    font-size: 24px;
+    margin-top: 15px;
+    opacity: 0.9;
+    position: relative;
+}
+
+.popup-content .close-btn {
+    margin-top: 35px;
+    padding: 18px 50px;
+    font-size: 22px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #7e22ce;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.popup-content .close-btn:hover {
+    transform: scale(1.1);
+    background: white;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popInGlow {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .winners-panel {
+        width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .winners-panel {
+        display: none;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+
+    #companyLogo {
+        max-width: 150px;
+        max-height: 80px;
+    }
+
+    #wheelCanvas {
+        width: 90vw;
+        height: 90vw;
+    }
+
+    .spin-btn {
+        padding: 15px 40px;
+        font-size: 20px;
+    }
+
+    .wheel-pointer {
+        font-size: 40px;
+    }
+    
+    .developer-credit {
+        font-size: 11px;
+        padding: 8px 0;
+    }
+}
+
+/* Developer Credit Footer - Simple One Line */
+.developer-credit {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 13px;
+    z-index: 200;
+}
+
+.developer-credit a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.developer-credit a:hover {
+    color: #fbbf24;
+    text-decoration: underline;
+}
